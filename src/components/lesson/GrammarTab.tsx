@@ -8,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { useLanguage, i18n } from '@/lib/settings'
+import { PracticeSection } from './PracticeSection'
 import type { Lesson } from '@/lib/lessons'
 
 interface GrammarTabProps {
@@ -70,6 +71,10 @@ export function GrammarTab({ lesson }: GrammarTabProps) {
                     ))}
                   </div>
                 </div>
+
+                {gram.practice && (
+                  <PracticeSection practice={gram.practice} accentColor="red" />
+                )}
               </CardContent>
             </Card>
           </AccordionContent>

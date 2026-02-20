@@ -1,3 +1,8 @@
+type Practice = {
+  translations: Array<{ zh: string; ja: string }>
+  prompt: string
+}
+
 const modules = import.meta.glob('../../content/lessons/*.mdx', { eager: true }) as Record<
   string,
   {
@@ -19,6 +24,7 @@ const modules = import.meta.glob('../../content/lessons/*.mdx', { eager: true })
       usage: string
       examples: Array<{ ja: string; zh: string }>
       similar: Array<{ word: string; note: string }>
+      practice?: Practice
     }>
     grammar?: Array<{
       id: string
@@ -28,10 +34,11 @@ const modules = import.meta.glob('../../content/lessons/*.mdx', { eager: true })
       usage: string
       examples: Array<{ ja: string; zh: string }>
       similar: Array<{ pattern: string; note: string }>
+      practice?: Practice
     }>
     quiz?: Array<{
       id: string
-      type: string
+      type: 'fill-in-choice' | 'reading'
       question: string
       options: string[]
       answer: string

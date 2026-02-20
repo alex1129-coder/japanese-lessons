@@ -8,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { useLanguage, i18n } from '@/lib/settings'
+import { PracticeSection } from './PracticeSection'
 import type { Lesson } from '@/lib/lessons'
 
 interface VocabTabProps {
@@ -69,6 +70,10 @@ export function VocabTab({ lesson }: VocabTabProps) {
                     ))}
                   </div>
                 </div>
+
+                {vocab.practice && (
+                  <PracticeSection practice={vocab.practice} accentColor="orange" />
+                )}
               </CardContent>
             </Card>
           </AccordionContent>

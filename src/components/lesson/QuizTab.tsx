@@ -29,6 +29,13 @@ export function QuizTab({ lesson }: QuizTabProps) {
     ? lesson.quiz.filter(q => answers[q.id] === q.answer).length
     : 0
 
+  const getCategoryLabel = (category: string) => {
+    if (category === 'vocabulary') return t.vocabulary
+    if (category === 'grammar') return t.grammar
+    if (category === 'reading') return t.reading
+    return category
+  }
+
   return (
     <div className="space-y-4">
       {lesson.quiz.map((q, index) => {
@@ -36,13 +43,34 @@ export function QuizTab({ lesson }: QuizTabProps) {
         const isWrong = checked && answers[q.id] !== undefined && answers[q.id] !== q.answer
 
         return (
-          <Card key={q.id} className={checked ? (isCorrect ? 'border-green-300 dark:border-green-700' : isWrong ? 'border-red-300 dark:border-red-700' : '') : ''}>
+          <Card
+            key={q.id}
+            className={
+              checked
+                ? isCorrect
+                  ? 'border-green-300 dark:border-green-700'
+                  : isWrong
+                    ? 'border-red-300 dark:border-red-700'
+                    : ''
+                : ''
+            }
+          >
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <p className="text-lg font-semibold">
-                  {index + 1}. {q.question}
-                </p>
-                <Badge variant="outline">{q.category === 'vocabulary' ? t.vocabulary : t.grammar}</Badge>
+                {q.type === 'reading' ? (
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm text-muted-foreground">{index + 1}.</span>
+                    <span className="text-3xl font-bold">{q.question}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {language === 'zh' ? '的讀音是？' : 'の読み方は？'}
+                    </span>
+                  </div>
+                ) : (
+                  <p className="text-lg font-semibold">
+                    {index + 1}. {q.question}
+                  </p>
+                )}
+                <Badge variant="outline">{getCategoryLabel(q.category)}</Badge>
               </div>
             </CardHeader>
             <CardContent>
@@ -55,7 +83,8 @@ export function QuizTab({ lesson }: QuizTabProps) {
               >
                 {q.options.map(option => {
                   const isOptionCorrect = checked && option === q.answer
-                  const isOptionWrong = checked && option === answers[q.id] && option !== q.answer
+                  const isOptionWrong =
+                    checked && option === answers[q.id] && option !== q.answer
 
                   return (
                     <label
@@ -97,7 +126,8 @@ export function QuizTab({ lesson }: QuizTabProps) {
           <CheckCircle2 className="h-4 w-4" />
           <AlertTitle>{t.score}</AlertTitle>
           <AlertDescription className="text-lg font-bold">
-            {score} / {lesson.quiz.length} ({Math.round((score / lesson.quiz.length) * 100)}%)
+            {score} / {lesson.quiz.length} (
+            {Math.round((score / lesson.quiz.length) * 100)}%)
           </AlertDescription>
         </Alert>
       )}

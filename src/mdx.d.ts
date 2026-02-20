@@ -24,6 +24,10 @@ declare module '*.mdx' {
     usage: string
     examples: Array<{ ja: string; zh: string }>
     similar: Array<{ word: string; note: string }>
+    practice?: {
+      translations: Array<{ zh: string; ja: string }>
+      prompt: string
+    }
   }>
   export const grammar: Array<{
     id: string
@@ -33,10 +37,14 @@ declare module '*.mdx' {
     usage: string
     examples: Array<{ ja: string; zh: string }>
     similar: Array<{ pattern: string; note: string }>
+    practice?: {
+      translations: Array<{ zh: string; ja: string }>
+      prompt: string
+    }
   }>
   export const quiz: Array<{
     id: string
-    type: string
+    type: 'fill-in-choice' | 'reading'
     question: string
     options: string[]
     answer: string
